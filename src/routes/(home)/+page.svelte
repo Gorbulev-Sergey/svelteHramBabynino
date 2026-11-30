@@ -48,7 +48,7 @@
 	{/snippet}
 
 	<Column gap="7">
-		<div class="row row-cols-4 justify-content-center gx-4 gy-8">
+		<div class="row row-cols-3 justify-content-center gx-4 gy-8">
 			{#each pinnedPosts as post}
 				<div class="col h-100">
 					<Post {post} />
