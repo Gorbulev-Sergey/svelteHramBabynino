@@ -48,7 +48,7 @@
 		>
 		<div class="menu border-0 shadow-sm rounded-3">
 			{#each post?.tags as tag}
-				<a class="menu-item rounded-3" href={`/${tag.name}`}>#{tag.name}</a>
+				<a class="menu-item rounded-3" href={`/?tag=${tag.name}`}>#{tag.name}</a>
 			{/each}
 		</div>
 	</div>

@@ -6,21 +6,24 @@
 	import Post from '#lib/components/posts/Post.svelte';
 	import { Tag, type ITag } from '#lib/models/Tag.ts';
 	import Maket from '#lib/components/Maket.svelte';
-	import { onMount } from 'svelte';
-	import { onValue, ref } from 'firebase/database';
-	import { db } from '#lib/settings/firebase.js';
-	import { type IPost } from '#lib/models/Post.js';
+	import { page } from '$app/state';
+	import { goto } from '$app/navigation';
 
-	let tags = $derived<ITag[]>([]);
-	let posts = $state<Record<string, IPost>>({});
-	let selectedTag = $derived(tags.find((t) => t.name === 'главное') || Tag());
+	let tags = $derived(getTags());
+	let posts = $derived(getPosts());
+	let selectedTag = $derived(
+		(await tags).find(
+			(t) =>
+				t.name === (page.url.searchParams.has('tag') ? page.url.searchParams.get('tag') : 'главное')
+		) || Tag()
+	);
 	let pinnedPosts = $derived(
-		[...Object.values(posts)].filter(
+		[...Object.values(await posts)].filter(
 			(p) => p.published && p.pinned && p.tags.some((t) => t.name === selectedTag.name)
 		)
 	);
 	let filteredPosts = $derived(
-		[...Object.values(posts)].filter(
+		[...Object.values(await posts)].filter(
 			(p) => p.published && !p.pinned && p.tags.some((t) => t.name === selectedTag.name)
 		)
 	);
@@ -30,19 +33,6 @@
 	]);
 
 	let { data } = $props();
-
-	onMount(async () => {
-		onValue(ref(db, 'tags'), (r) => {
-			if (r.exists()) {
-				tags = r.val() as ITag[];
-			}
-		});
-		onValue(ref(db, 'posts'), (r) => {
-			if (r.exists()) {
-				posts = r.val() as Record<string, IPost>;
-			}
-		});
-	});
 </script>
 
 <Maket {data}>
@@ -56,7 +46,7 @@
 					class="badge btn btn-xs fw-medium border-0 {selectedTag.name === tag.name
 						? 'bg-3 fw-bold'
 						: 'light'} rounded-3 px-2 py-0"
-					onclick={() => (selectedTag = tag)}
+					onclick={() => goto(`/?tag=${tag.name}`)}
 				>
 					#{tag.name}
 				</button>
