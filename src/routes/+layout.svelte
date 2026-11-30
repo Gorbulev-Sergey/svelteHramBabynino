@@ -10,7 +10,12 @@
 		--my-light: oklch(0.972 0.004 245 / 0.9);
 		--my-light-hover: oklch(0.899 0.004 245 / 0.9);
 		--my-dark: oklch(0.22 0.004 245/0.9);
+		--my-dark-body: oklch(0.3 0.004 245/0.9);
 		--bs-bg-body: light-dark(var(--bs-white), var(--bs-gray-800));
+	}
+
+	:global(body) {
+		background: light-dark(var(--bs-white), var(--my-dark-body));
 	}
 
 	:global(.light) {
