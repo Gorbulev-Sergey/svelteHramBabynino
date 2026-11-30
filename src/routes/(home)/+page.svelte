@@ -6,17 +6,21 @@
 	import Post from '#lib/components/posts/Post.svelte';
 	import { Tag, type ITag } from '#lib/models/Tag.ts';
 	import Maket from '#lib/components/Maket.svelte';
+	import { onMount } from 'svelte';
+	import { onValue, ref } from 'firebase/database';
+	import { db } from '#lib/settings/firebase.js';
+	import { type IPost } from '#lib/models/Post.js';
 
-	let tags = $derived(getTags());
-	let posts = $derived(getPosts());
-	let selectedTag = $derived((await tags).find((t) => t.name === 'главное') || Tag());
+	let tags = $derived<ITag[]>([]);
+	let posts = $state<Record<string, IPost>>({});
+	let selectedTag = $derived(tags.find((t) => t.name === 'главное') || Tag());
 	let pinnedPosts = $derived(
-		[...Object.values(await posts)].filter(
+		[...Object.values(posts)].filter(
 			(p) => p.published && p.pinned && p.tags.some((t) => t.name === selectedTag.name)
 		)
 	);
 	let filteredPosts = $derived(
-		[...Object.values(await posts)].filter(
+		[...Object.values(posts)].filter(
 			(p) => p.published && !p.pinned && p.tags.some((t) => t.name === selectedTag.name)
 		)
 	);
@@ -26,6 +30,19 @@
 	]);
 
 	let { data } = $props();
+
+	onMount(async () => {
+		onValue(ref(db, 'tags'), (r) => {
+			if (r.exists()) {
+				tags = r.val() as ITag[];
+			}
+		});
+		onValue(ref(db, 'posts'), (r) => {
+			if (r.exists()) {
+				posts = r.val() as Record<string, IPost>;
+			}
+		});
+	});
 </script>
 
 <Maket {data}>
