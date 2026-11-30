@@ -157,7 +157,7 @@
 				Поддержать наш храм
 			</a>
 
-			<a class="btn btn-sm bg-3 rounded-3 mt-2 mb-1 px-3 py-2" href="#top">
+			<a class="btn btn-sm light-1 rounded-3 mt-2 mb-1 px-3 py-2" href="#top">
 				<div class="d-flex flex-column align-items-center justify-content-center text-center">
 					<i class="bi bi-chevron-up"></i>
 					<div>Наверх</div>

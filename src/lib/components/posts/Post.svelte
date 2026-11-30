@@ -41,7 +41,16 @@
 			</small>
 		</div>
 
-		<button class="badge fg-1 rounded-3 fw-bold px-1">#{post?.tags?.length}</button>
+		<button
+			class="badge fg-1 rounded-3 fw-bold px-1 py-0"
+			data-bs-toggle="menu"
+			data-bs-placement="bottom-end">#{post?.tags?.length}</button
+		>
+		<div class="menu border-0 shadow-sm rounded-3">
+			{#each post?.tags as tag}
+				<a class="menu-item rounded-3" href={`/${tag.name}`}>#{tag.name}</a>
+			{/each}
+		</div>
 	</div>
 	{#if post?.cover?.video}
 		{#if post.cover.video?.includes('https://rutube.ru')}
