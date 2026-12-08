@@ -33,11 +33,11 @@
 <div class="d-flex flex-column gap-1 rounded-3 {postColors}">
 	<div class="d-flex align-items-center">
 		<div class="flex-grow-1 d-flex align-items-center gap-2">
-			{#if post.pinned}
+			{#if post?.pinned}
 				<i class="bi bi-pin-angle-fill"></i>
 			{/if}
 			<small class="fw-bold">
-				{new Date(post.created).toLocaleDateString('ru-Ru', { dateStyle: 'long' })}
+				{new Date(post?.created).toLocaleDateString('ru-Ru', { dateStyle: 'long' })}
 			</small>
 		</div>
 

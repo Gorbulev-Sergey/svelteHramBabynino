@@ -168,7 +168,7 @@
 {/snippet}
 
 <div class="sticky-top w-100">
-	<div class="d-flex flex-column px-4 py-2 light">
+	<div class="d-flex flex-column px-3 py-2 light">
 		<div class="d-flex align-items-center px-1">
 			<div class="d-flex align-items-center gap-0 flex-wrap">
 				<a class="btn bg-transparent rounded-3 px-2" href="/">
