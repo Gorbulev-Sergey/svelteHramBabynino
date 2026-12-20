@@ -43,23 +43,23 @@ export const getPostsByTag = query(
 	}),
 	async ({ tag, published }) => {
 		let tags = (await (await get(ref(db, '/tags'))).val()) as ITag[];
-		let posts = (await (await get(ref(db, '/posts'))).val()) as Record<string, IPost>;
+		let posts = (await (await get(ref(db, '/posts'))).val()) as { [key: string]: IPost };
 
 		let pinnedPosts = Object.entries(posts).filter(
 			(p) =>
 				p[1].published === published &&
 				p[1].pinned === true &&
 				p[1].tags.some((t) => t.name === tag)
-		) as unknown as Record<string, IPost>;
+		) as unknown as { [key: string]: IPost };
 		let notPinnedPosts = Object.entries(posts).filter(
 			(p) =>
 				p[1].published === published &&
 				p[1].pinned === false &&
 				p[1].tags.some((t) => t.name === tag)
-		) as unknown as Record<string, IPost>;
+		) as unknown as { [key: string]: IPost };
 
 		let addsPinned: Record<string, { all: number; current: number }> = {};
-		tags.map((tag) => {
+		tags.forEach((tag) => {
 			addsPinned[tag.name] = {
 				all: Math.ceil(
 					Object.values(pinnedPosts).filter((p) => p.tags?.some((t) => t.name === tag.name))
@@ -70,7 +70,7 @@ export const getPostsByTag = query(
 		});
 
 		let addsNotPinned: Record<string, { all: number; current: number }> = {};
-		tags.map((tag) => {
+		tags.forEach((tag) => {
 			addsNotPinned[tag.name] = {
 				all: Math.ceil(
 					Object.values(notPinnedPosts).filter((p) => p.tags?.some((t) => t.name === tag.name))

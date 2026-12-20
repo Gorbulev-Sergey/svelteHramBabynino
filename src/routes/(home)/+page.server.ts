@@ -6,7 +6,7 @@ export async function load({ url }) {
 		tag: url.searchParams.get('tag') || 'главное',
 		published: true
 	});
-	STORE.posts.pinned.record = data.adds.pinned;
-	STORE.posts.notPinned.record = data.adds.notPinned;
+	// STORE.posts.pinned.record = data.adds.pinned;
+	// STORE.posts.notPinned.record = data.adds.notPinned;
 	return data;
 }

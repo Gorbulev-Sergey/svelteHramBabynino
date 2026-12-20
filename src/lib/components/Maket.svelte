@@ -53,6 +53,9 @@
 {/snippet}
 
 {#snippet addNav()}
+	<button title="Тема" class="btn btn-sm light rounded-3" onclick={toggleTheme}>
+		<i class="bi bi-sun"></i>
+	</button>
 	<button
 		title="пользователь"
 		class="btn px-1 btn-sm light border-0 rounded-3"
@@ -177,9 +180,6 @@
 				{@render breadCrumb?.()}
 			</div>
 			<div class="flex-grow-1 d-flex align-items-center justify-content-end flex-wrap gap-1">
-				<button title="Тема" class="btn btn-sm light rounded-3" onclick={toggleTheme}>
-					<i class="bi bi-sun"></i>
-				</button>
 				{@render mainNav?.()}
 				{@render addNav?.()}
 			</div>

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { getTagPosts } from '#lib/remoutes/firebase.remote.ts';
 	import Column from '#lib/components/Column.svelte';
 	import BreadCrumb from '#lib/components/BreadCrumb.svelte';
 	import Post from '#lib/components/posts/Post.svelte';
@@ -7,25 +6,27 @@
 	import Maket from '#lib/components/Maket.svelte';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
-	import { STORE } from '#lib/settings/store.svelte.js';
-	import { type IPost } from '#lib/models/Post.js';
+	import { getPosts, getTags } from '../../lib/remoutes/firebase.remote.js';
 
-	let { data } = $props();
-	let tags = $derived(data.tags);
-
-	let selectedTag = $derived(
-		tags.find(
-			(t) =>
-				t.name === (page.url.searchParams.has('tag') ? page.url.searchParams.get('tag') : 'главное')
-		) || Tag()
+	let tags = $derived(getTags());
+	let posts = $derived(getPosts());
+	let selectedTag = $derived((await tags).find((t) => t.name === 'главное') || Tag());
+	let pinnedPosts = $derived(
+		[...Object.values(await posts)].filter(
+			(p) => p.published && p.pinned && p.tags.some((t) => t.name === selectedTag.name)
+		)
 	);
-
-	let pinnedPosts = $derived<Record<string, IPost>>(data.posts.pinned);
-	let filteredPosts = $derived<Record<string, IPost>>(data.posts.notPinned);
+	let filteredPosts = $derived(
+		[...Object.values(await posts)].filter(
+			(p) => p.published && !p.pinned && p.tags.some((t) => t.name === selectedTag.name)
+		)
+	);
 	let routes = $derived([
 		{ url: '/', title: 'Публикации' },
 		{ url: '/', title: selectedTag.name }
 	]);
+
+	let { data } = $props();
 </script>
 
 <Maket {data}>
@@ -49,7 +50,7 @@
 
 	<Column gap="7">
 		<div class="row row-cols-3 justify-content-center gx-4 gy-8">
-			{#each pinnedPosts as [uid, post]}
+			{#each data.posts.pinned as post}
 				<div class="col h-100">
 					<Post {post} />
 				</div>
@@ -58,7 +59,7 @@
 
 		<div class="d-flex flex-column align-items-center gap-8">
 			<div class="row row-cols-4 justify-content-center gx-4 gy-8">
-				{#each filteredPosts as [uid, post]}
+				{#each Object.values(data.posts.notPinned) as post}
 					<div class="col h-100">
 						<Post {post} />
 					</div>
