@@ -50,7 +50,7 @@
 
 	<Column gap="7">
 		<div class="row row-cols-3 justify-content-center gx-4 gy-8">
-			{#each data.posts.pinned as post}
+			{#each data.posts?.pinned as post}
 				<div class="col h-100">
 					<Post {post} />
 				</div>
